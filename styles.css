@@ -1,0 +1,252 @@
+/* --- CSS Variables and Global Reset --- */
+:root {
+    --color-dark: #1A1A1A;
+    --color-white: #FFFFFF;
+    --color-accent: #0066FF; /* Electric Blue for CTA/Highlights */
+    --color-light-grey: #F4F4F4;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-dark);
+    background-color: var(--color-white);
+}
+
+/* --- Utility Styles --- */
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    /* Smooth transition for hover effect */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #0052CC; /* Slightly darker blue */
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+/* --- 1. Header Styling --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-light-grey);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-dark);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--color-accent);
+}
+
+.main-nav .nav-cta {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.main-nav .nav-cta:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+/* --- 2. Hero Section Styling --- */
+.hero-section {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    /* Flexbox for centering content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 80vh; /* Takes up 80% of the viewport height */
+    padding: 0 100px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 5vw; /* Responsive large text */
+    margin-bottom: 20px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+/* --- 3. Services Section Styling --- */
+.services-section {
+    padding: 80px 80px;
+    text-align: center;
+}
+
+.services-section h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+/* CSS Grid for neat 4-column layout */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--color-light-grey);
+    padding: 30px;
+    border-radius: 8px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.service-card h3 {
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+}
+
+/* --- 4. Testimonial Section Styling --- */
+.testimonial-section {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding: 60px 80px;
+    text-align: center;
+    margin: 80px 0;
+}
+
+.testimonial-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.testimonial-content p {
+    font-size: 1.6rem;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.testimonial-content cite {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+/* --- 5. Footer Styling --- */
+.main-footer {
+    background-color: var(--color-dark);
+    color: var(--color-light-grey);
+    padding: 30px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.social-links a {
+    color: var(--color-light-grey);
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Basic Responsiveness (Optional but recommended) --- */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .main-nav ul {
+        padding-top: 10px;
+        gap: 15px;
+    }
+    .hero-section {
+        height: 60vh;
+        padding: 0 40px;
+    }
+    .hero-content h1 {
+        font-size: 8vw;
+    }
+    .services-section, .testimonial-section, .main-footer {
+        padding: 40px 20px;
+    }
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 column on phones */
+    }
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+    .social-links {
+        margin-top: 10px;
+    }
+}
